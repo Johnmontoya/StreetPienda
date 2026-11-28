@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/combat_machine.gd" id="1_combat"]
+[ext_resource type="Script" path="res://scripts/combat/attack_state.gd" id="2_attack"]
+
+[node name="Combat" type="LimboHSM"]
+script = ExtResource("1_combat")
+
+[node name="Movement" type="LimboState" parent="."]
+
+[node name="Guard" type="LimboState" parent="."]
+
+[node name="Attack" type="LimboState" parent="."]
+script = ExtResource("2_attack")
+
+[node name="Hurt" type="LimboState" parent="."]

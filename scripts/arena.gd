@@ -158,10 +158,8 @@ func _resolve_contact(attacker: Fighter, target: Fighter, contact: Dictionary) -
 		attacker.combo_hits = hit_count
 		attacker.combo_display_left = Fighter.COMBO_DISPLAY_TIME
 	_show_contact(target, contact["blocked"])
-	if not local_multiplayer and attacker == second and attacker.hit_confirmed:
-		var follow_ups: Dictionary = Fighter.FOLLOW_UPS.get(attacker.stance, {})
-		if not follow_ups.is_empty() and rng.randf() < 0.45:
-			attacker.buffer_follow_up(follow_ups.keys()[rng.randi_range(0, follow_ups.size() - 1)])
+	if not local_multiplayer and attacker == second:
+		attacker.combat.queue_cpu_follow_up(rng)
 
 func _read_player(fighter: Fighter, prefix: String, delta: float, rival_x: float) -> void:
 	var strike := &""
@@ -185,11 +183,11 @@ func _step_cpu(delta: float, rival_x: float) -> void:
 	var special := false
 	cpu_wait -= delta
 	cpu_guard = maxf(0.0, cpu_guard - delta)
-	if cpu_wait <= 0.0 and second.stance in [&"idle", &"guard"] and second.stun_left <= 0.0:
+	if cpu_wait <= 0.0 and second.combat.is_neutral() and second.stun_left <= 0.0:
 		cpu_wait = rng.randf_range(0.19, 0.46)
 		if second.grounded and second.ability != null and second.ability.should_use(first, distance):
 			special = true
-		elif distance < 146.0 and Fighter.ATTACKS.has(first.stance) and rng.randf() < 0.62:
+		elif distance < 146.0 and first.combat.is_attacking() and rng.randf() < 0.62:
 			cpu_guard = rng.randf_range(0.19, 0.38)
 		elif distance <= 124.0:
 			strike = &"punch" if distance < 90.0 and rng.randf() < 0.7 else &"kick"

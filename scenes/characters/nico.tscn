@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/fighter.gd" id="1_fighter"]
 [ext_resource type="Texture2D" path="res://assets/characters/nico.png" id="2_sprites"]
 [ext_resource type="AnimationLibrary" path="res://scenes/characters/fighter_animations.tres" id="3_animations"]
 [ext_resource type="Script" path="res://scripts/abilities/ability_machine.gd" id="4_ability"]
 [ext_resource type="Script" path="res://scripts/abilities/firm_guard.gd" id="5_active"]
+[ext_resource type="PackedScene" path="res://scenes/characters/combat.tscn" id="6_combat"]
 
 [node name="Nico" type="Node2D"]
 script = ExtResource("1_fighter")
@@ -39,3 +40,5 @@ duration = 0.55
 cooldown = 3.2
 
 [node name="Cooldown" type="LimboState" parent="Ability"]
+
+[node name="Combat" parent="." instance=ExtResource("6_combat")]

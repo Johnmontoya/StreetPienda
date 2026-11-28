@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+animation = &"finisher"
+startup = 0.095
+active_end = 0.18
+duration = 0.54
+reach = 139.0
+height = 42.0
+damage = 15
+hitstun = 0.31
+advance = 26.0

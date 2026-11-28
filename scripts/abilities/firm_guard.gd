@@ -9,12 +9,12 @@ func _setup() -> void:
 
 func _enter() -> void:
 	super._enter()
-	fighter.stance = &"guard"
+	fighter.combat.set_guarding(true)
 	fighter.block_reaction_scale = 0.0
 
 func _exit() -> void:
-	fighter.stance = &"idle"
+	fighter.combat.set_guarding(false)
 	fighter.block_reaction_scale = 1.0
 
 func should_use(rival: Node, distance: float) -> bool:
-	return distance <= 130.0 and Fighter.ATTACKS.has((rival as Fighter).stance)
+	return distance <= 130.0 and (rival as Fighter).combat.is_attacking()

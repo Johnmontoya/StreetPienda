@@ -1,0 +1,18 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+animation = &"cross"
+startup = 0.075
+active_end = 0.145
+duration = 0.31
+reach = 112.0
+height = 67.0
+damage = 8
+hitstun = 0.24
+advance = 52.0
+follow_ups = Dictionary[StringName, StringName]({
+&"kick": &"finisher"
+})
