@@ -2,6 +2,7 @@ extends Node2D
 
 const Arena := preload("res://scripts/arena.gd")
 const Fighter := preload("res://scripts/fighter.gd")
+const StoryProgress := preload("res://scripts/story_progress.gd")
 const INK := Color("#17172b")
 const WHITE := Color("#fff1e9")
 const MUTED := Color("#c7bdd2")
@@ -51,7 +52,7 @@ func _draw() -> void:
 		_label(second_controls, Rect2(546, 500, 397, 0), 13, WHITE)
 	else:
 		_label("%s  /  CPU" % second.fighter_name, Rect2(660, 500, 256, 0), 14, second.accent, HORIZONTAL_ALIGNMENT_RIGHT)
-	_label("F1  Contra CPU     F2  Duelo local     Esc  Pausa     R  Reiniciar", Rect2(44, 524, 872, 0), 13, MUTED)
+	_label("F1  Selección VS CPU     F2  Selección local     Esc  Pausa     R  Reiniciar", Rect2(44, 524, 872, 0), 13, MUTED)
 
 	if arena.spark_time > 0.0:
 		_draw_spark()
@@ -67,8 +68,15 @@ func _draw() -> void:
 		Arena.Phase.ROUND_END:
 			_banner(arena.result, "Siguiente ronda")
 		Arena.Phase.MATCH_END:
-			if arena.mode == Arena.Mode.STORY and arena.first_wins == Arena.ROUNDS_TO_WIN:
-				_banner("Historia completada", "%s el duelo  ·  R para repetirlo" % arena.result)
+			if arena.mode == Arena.Mode.STORY and arena.first_wins == Arena.ROUNDS_TO_WIN and arena.story_chapter >= 0:
+				if not arena.story_saved:
+					_banner("Capítulo ganado", "No se guardó el progreso  ·  R para reintentar")
+				elif arena.story_chapter == StoryProgress.chapter_count() - 1:
+					_banner("Historia completada", "%d luchadores disponibles  ·  Enter para continuar" % (StoryProgress.chapter_count() + 1))
+				elif arena.story_chapter > 0:
+					_banner("%s se une al plantel" % arena.second.fighter_name, "Enter para continuar Historia")
+				else:
+					_banner("La primera noche superada", "Enter para continuar Historia")
 			elif arena.mode == Arena.Mode.STORY:
 				_banner(arena.result + " el duelo", "R para reintentar")
 			else:

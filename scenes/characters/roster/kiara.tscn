@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/mara.tscn" id="1_base"]
+
+[node name="Kiara" instance=ExtResource("1_base")]
+fighter_name = "KIARA"
+accent = Color(0.486275, 0.878431, 0.647059, 1)
+original_accent = Color(0.32549, 0.945098, 0.831373, 1)
+walk_speed = 238.0
+jump_speed = 523.0

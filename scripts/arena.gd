@@ -1,6 +1,8 @@
 extends Node2D
 
 const Fighter := preload("res://scripts/fighter.gd")
+const Roster := preload("res://scripts/roster.gd")
+const StoryProgress := preload("res://scripts/story_progress.gd")
 const FLOOR_Y := 423.0
 const ROUND_TIME := 45.0
 const ROUNDS_TO_WIN := 2
@@ -24,6 +26,8 @@ const CONTROLS := {
 @export var mode := Mode.CPU
 @export var first_character: PackedScene
 @export var second_character: PackedScene
+var story_chapter := -1
+var story_saved := false
 
 var first: Fighter
 var second: Fighter
@@ -80,11 +84,15 @@ func _new_match(next_mode: Mode) -> void:
 	second_wins = 0
 	round_number = 1
 	paused = false
+	story_saved = false
 	_new_round()
 
-func return_to_menu() -> void:
-	var error := get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+func return_to_menu(open_story := false) -> void:
+	var menu = load("res://scenes/main_menu.tscn").instantiate()
+	menu.open_story_on_ready = open_story
+	var error := get_tree().change_scene_to_node(menu)
 	if error != OK:
+		menu.free()
 		push_error("No se pudo abrir el menú principal: %s" % error_string(error))
 
 func _new_round() -> void:
@@ -103,9 +111,14 @@ func _physics_process(delta: float) -> void:
 		return_to_menu()
 		return
 	elif Input.is_action_just_pressed("mode_cpu"):
-		_new_match(Mode.CPU)
+		Roster.open_selection(get_tree(), false)
+		return
 	elif Input.is_action_just_pressed("mode_local"):
-		_new_match(Mode.LOCAL)
+		Roster.open_selection(get_tree(), true)
+		return
+	elif Input.is_action_just_pressed("ui_accept") and phase == Phase.MATCH_END and story_saved:
+		return_to_menu(true)
+		return
 	elif Input.is_action_just_pressed("restart"):
 		_new_match(mode)
 	elif Input.is_action_just_pressed("pause_match"):
@@ -223,6 +236,11 @@ func _end_round() -> void:
 		result = "Empate"
 	if first_wins == ROUNDS_TO_WIN or second_wins == ROUNDS_TO_WIN:
 		phase = Phase.MATCH_END
+		if mode == Mode.STORY and first_wins == ROUNDS_TO_WIN and story_chapter >= 0:
+			var error := StoryProgress.complete(story_chapter)
+			story_saved = error == OK
+			if not story_saved:
+				push_error("No se pudo guardar el capítulo: %s" % error_string(error))
 	else:
 		phase = Phase.ROUND_END
 		phase_left = 2.2

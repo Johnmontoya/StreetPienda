@@ -1,5 +1,7 @@
 extends Node2D
 
+const Roster := preload("res://scripts/roster.gd")
+
 const AbilityMachine := preload("res://scripts/abilities/ability_machine.gd")
 const AttackData := preload("res://scripts/combat/attack_data.gd")
 const CombatMachine := preload("res://scripts/combat/combat_machine.gd")
@@ -13,6 +15,7 @@ const COMBO_DISPLAY_TIME := 1.1
 
 @export var fighter_name := ""
 @export var accent := Color.WHITE
+@export var original_accent := Color.TRANSPARENT
 @export_range(1.0, 1000.0, 1.0, "or_greater") var walk_speed := 233.0
 @export_range(1.0, 1000.0, 1.0, "or_greater") var jump_speed := 525.0
 @export var face := 1.0
@@ -36,6 +39,8 @@ var combo_hits := 0
 var combo_display_left := 0.0
 
 func _ready() -> void:
+	if original_accent.a > 0.0:
+		$Visual/Sprite2D.material = Roster.palette(original_accent, accent)
 	if combat == null:
 		combat = COMBAT_SCENE.instantiate()
 		add_child(combat)

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/nico.tscn" id="1_base"]
+
+[node name="Elías" instance=ExtResource("1_base")]
+fighter_name = "ELÍAS"
+accent = Color(0.929412, 0.47451, 0.392157, 1)
+original_accent = Color(1, 0.470588, 0.360784, 1)
+walk_speed = 241.0
+jump_speed = 523.0

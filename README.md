@@ -1,16 +1,18 @@
 # StreetPienda
 
-Juego de peleas 2D para Godot 4.7.2 estable, con dos luchadores y una arena urbana. Se puede jugar contra la CPU o contra otra persona en el mismo teclado.
+Juego de peleas 2D para Godot 4.7.2 estable, con 22 luchadores y una arena urbana. Se puede jugar contra la CPU o contra otra persona en el mismo teclado.
 
 ## Jugar
 
 Importa `project.godot` en Godot y pulsa **F5** para abrir el menú. Puedes elegir con el ratón o con **↑ / ↓** y **Enter**.
 
-- **Historia** abre *La primera noche*, el primer capítulo de Mara, con un duelo contra Nico.
-- **VS CPU** inicia un duelo libre contra Nico.
-- **Multijugador** inicia un duelo local para dos personas en el mismo teclado.
+- **Historia** comienza con *La primera noche*, un duelo entre Mara y Nico. Después, cada uno de los 20 rivales se incorpora a la selección al vencerlo. Pulsa **Enter** tras ganar para ir al siguiente capítulo.
+- **VS CPU** permite elegir tu luchador y el rival.
+- **Multijugador** permite elegir a ambos luchadores para un duelo en el mismo teclado.
 
-| Acción | Mara | Nico en duelo local |
+Mara y Nico están disponibles desde el inicio. Las fichas bloqueadas indican el capítulo necesario. El progreso se guarda localmente en `user://story_progress.cfg`.
+
+| Acción | J1 | J2 |
 | --- | --- | --- |
 | Moverse | A / D | ← / → |
 | Saltar | W | ↑ |
@@ -19,13 +21,13 @@ Importa `project.godot` en Godot y pulsa **F5** para abrir el menú. Puedes eleg
 | Patada | G | L |
 | Habilidad especial | H | O |
 
-En la arena, **Esc** pausa o reanuda el combate, **R** reinicia el duelo y **M** o el botón **Menú** te devuelven a la pantalla principal. Desde la arena, **F1** cambia a VS CPU y **F2** cambia a multijugador.
+En la arena, **Esc** pausa o reanuda el combate, **R** reinicia el duelo y **M** o el botón **Menú** te devuelven a la pantalla principal. **F1** abre la selección de VS CPU y **F2** abre la de Multijugador.
 
 Gana quien consiga dos rondas. Si se agotan los 45 segundos de una ronda, gana quien conserve más salud. Si ambos terminan con la misma salud, ninguno suma un punto.
 
 ## Combos
 
-| Secuencia | Mara | Nico en duelo local |
+| Secuencia | J1 | J2 |
 | --- | --- | --- |
 | Puñetazo → patada | F → G | K → L |
 | Puñetazo → puñetazo → patada | F → F → G | K → K → L |
@@ -54,7 +56,9 @@ La habilidad se activa en el suelo, entre ataques y cuando el luchador puede act
 1. Duplica una escena de `scenes/characters/`. La raíz usa `fighter.gd` y permite editar el nombre, el color del HUD y las velocidades de movimiento y salto desde el Inspector.
 2. Asigna la hoja de sprites en `Visual/Sprite2D`. Ajusta la cuadrícula y el origen para que los pies queden sobre el suelo y el personaje mire hacia la derecha.
 3. Si el personaje necesita otros fotogramas o tiempos, duplica `fighter_animations.tres` y asigna la copia a su `AnimationPlayer`. Conserva `idle`, `walk`, `jump`, `guard` y `hurt`. Los clips y tiempos de ataque se configuran en su Moveset.
-4. Abre `scenes/arena.tscn` y asigna la nueva escena a **First Character** o **Second Character** para probarla en VS CPU o Multijugador. Historia usa **Story Player** y **Story Rival** en `scenes/main_menu.tscn`.
+4. Para probar directamente el personaje, asígnalo a **First Character** o **Second Character** en `scenes/arena.tscn` y ejecuta esa escena con **F6**. Para incorporarlo al menú, añade su ID, nombre y color al final de las listas de `scripts/roster.gd` y guarda su escena con ese ID en `scenes/characters/roster/`. El orden se usa para continuar Historia y leer el progreso guardado.
+
+Los 20 rivales iniciales tienen escenas propias con paletas y velocidades distintas. Sus sprites, movimientos y habilidades parten de las escenas de Mara o Nico y se pueden personalizar en cada escena.
 
 Para crear una habilidad, conserva el nodo **Ability** de la plantilla y cambia el script del hijo **Active** por uno que extienda `scripts/abilities/ability_state.gd`. Configura el nombre, la duración y la recarga desde el Inspector. Puedes implementar `_apply(delta)` para el efecto y `should_use(rival, distance)` para que la CPU decida cuándo usarlo. Cada escena usa su propia máquina de LimboAI con los estados **Ready**, **Active** y **Cooldown**.
 

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/nico.tscn" id="1_base"]
+
+[node name="Bruno" instance=ExtResource("1_base")]
+fighter_name = "BRUNO"
+accent = Color(0.752941, 0.682353, 0.431373, 1)
+original_accent = Color(1, 0.470588, 0.360784, 1)
+walk_speed = 235.0
+jump_speed = 518.0

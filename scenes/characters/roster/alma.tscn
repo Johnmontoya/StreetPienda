@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/mara.tscn" id="1_base"]
+
+[node name="Alma" instance=ExtResource("1_base")]
+fighter_name = "ALMA"
+accent = Color(0.937255, 0.560784, 0.741176, 1)
+original_accent = Color(0.32549, 0.945098, 0.831373, 1)
+walk_speed = 232.0
+jump_speed = 513.0
