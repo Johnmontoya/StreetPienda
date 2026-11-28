@@ -30,8 +30,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("4_theme")
 script = ExtResource("1_menu")
-story_player = ExtResource("5_mara")
-story_rival = ExtResource("6_nico")
 
 [node name="Illustration" type="Node2D" parent="."]
 
@@ -125,47 +123,6 @@ text = "Multijugador"
 alignment = 0
 tooltip_text = "Dos jugadores en el mismo teclado"
 
-[node name="Story" type="VBoxContainer" parent="."]
-visible = false
-layout_mode = 0
-offset_left = 60.0
-offset_top = 237.0
-offset_right = 390.0
-offset_bottom = 462.0
-theme_override_constants/separation = 10
-
-[node name="Chapter" type="Label" parent="Story"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.67, 0.55, 1)
-theme_override_fonts/font = SubResource("TitleFont")
-theme_override_font_sizes/font_size = 25
-text = "La primera noche"
-
-[node name="Premise" type="Label" parent="Story"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.92, 0.87, 0.9, 1)
-theme_override_font_sizes/font_size = 17
-text = "Mara llega a la Calle Pienda. Para ganarse un lugar en el barrio, debe vencer a Nico en un duelo."
-autowrap_mode = 3
-
-[node name="FightButton" type="Button" parent="Story"]
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-focus_neighbor_top = NodePath("../BackButton")
-focus_neighbor_bottom = NodePath("../BackButton")
-text = "Pelear"
-alignment = 0
-
-[node name="BackButton" type="Button" parent="Story"]
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-focus_neighbor_top = NodePath("../FightButton")
-focus_neighbor_bottom = NodePath("../FightButton")
-text = "Volver"
-alignment = 0
-
 [node name="NavigationHint" type="Label" parent="."]
 layout_mode = 0
 offset_left = 60.0
@@ -175,3 +132,4 @@ offset_bottom = 509.0
 theme_override_colors/font_color = Color(0.78, 0.72, 0.82, 1)
 theme_override_font_sizes/font_size = 14
 vertical_alignment = 1
+text = "↑ ↓  Elegir     Enter  Confirmar"

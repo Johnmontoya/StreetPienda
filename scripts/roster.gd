@@ -6,7 +6,7 @@ const NICO_TEXTURE := preload("res://assets/characters/nico.png")
 const MARA_COLOR := Color("#53f1d4")
 const NICO_COLOR := Color("#ff785c")
 
-# The campaign follows this order. Append new rivals to preserve existing saves.
+# Keep the first two entries and the original ordering for legacy chapter saves.
 const IDS := [
 	"mara", "nico", "iris", "gael", "luna", "dante", "vera", "tadeo",
 	"alma", "bruno", "kiara", "leon", "ines", "ramon", "noa", "iker",
@@ -46,9 +46,9 @@ static func portrait(index: int) -> AtlasTexture:
 	texture.filter_clip = true
 	return texture
 
-static func open_selection(tree: SceneTree, local: bool) -> void:
+static func open_selection(tree: SceneTree, mode: int) -> void:
 	var selection = load("res://scenes/character_select.tscn").instantiate()
-	selection.local_multiplayer = local
+	selection.mode = mode
 	var error := tree.change_scene_to_node(selection)
 	if error != OK:
 		selection.free()

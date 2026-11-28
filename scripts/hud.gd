@@ -2,7 +2,7 @@ extends Node2D
 
 const Arena := preload("res://scripts/arena.gd")
 const Fighter := preload("res://scripts/fighter.gd")
-const StoryProgress := preload("res://scripts/story_progress.gd")
+const StoryRun := preload("res://scripts/story_run.gd")
 const INK := Color("#17172b")
 const WHITE := Color("#fff1e9")
 const MUTED := Color("#c7bdd2")
@@ -32,6 +32,9 @@ func _draw() -> void:
 	_ability_status(second, Rect2(541, 92, 315, 0), HORIZONTAL_ALIGNMENT_RIGHT)
 	_label("%02d" % ceili(arena.time_left), Rect2(443, 64, 74, 0), 30, WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 	_label("RONDA %d" % arena.round_number, Rect2(443, 86, 74, 0), 12, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
+	if arena.story_run != null:
+		draw_rect(Rect2(406, 111, 148, 24), INK)
+		_label("COMBATE %d / %d" % [arena.story_fight_number, StoryRun.FIGHT_COUNT], Rect2(406, 128, 148, 0), 13, GOLD, HORIZONTAL_ALIGNMENT_CENTER)
 	if first.combo_display_left > 0.0:
 		_combo(Vector2(47, 111), first.combo_hits, first.accent)
 	if second.combo_display_left > 0.0:
@@ -68,15 +71,8 @@ func _draw() -> void:
 		Arena.Phase.ROUND_END:
 			_banner(arena.result, "Siguiente ronda")
 		Arena.Phase.MATCH_END:
-			if arena.mode == Arena.Mode.STORY and arena.first_wins == Arena.ROUNDS_TO_WIN and arena.story_chapter >= 0:
-				if not arena.story_saved:
-					_banner("Capítulo ganado", "No se guardó el progreso  ·  R para reintentar")
-				elif arena.story_chapter == StoryProgress.chapter_count() - 1:
-					_banner("Historia completada", "%d luchadores disponibles  ·  Enter para continuar" % (StoryProgress.chapter_count() + 1))
-				elif arena.story_chapter > 0:
-					_banner("%s se une al plantel" % arena.second.fighter_name, "Enter para continuar Historia")
-				else:
-					_banner("La primera noche superada", "Enter para continuar Historia")
+			if arena.story_run != null and arena.first_wins == Arena.ROUNDS_TO_WIN:
+				_banner("Combate %d superado" % arena.story_fight_number, "Enter para luchar contra el siguiente rival")
 			elif arena.mode == Arena.Mode.STORY:
 				_banner(arena.result + " el duelo", "R para reintentar")
 			else:

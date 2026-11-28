@@ -2,7 +2,7 @@ extends Node2D
 
 const Fighter := preload("res://scripts/fighter.gd")
 const Roster := preload("res://scripts/roster.gd")
-const StoryProgress := preload("res://scripts/story_progress.gd")
+const StoryRun := preload("res://scripts/story_run.gd")
 const FLOOR_Y := 423.0
 const ROUND_TIME := 45.0
 const ROUNDS_TO_WIN := 2
@@ -26,8 +26,8 @@ const CONTROLS := {
 @export var mode := Mode.CPU
 @export var first_character: PackedScene
 @export var second_character: PackedScene
-var story_chapter := -1
-var story_saved := false
+var story_run: StoryRun
+var story_fight_number := 0
 
 var first: Fighter
 var second: Fighter
@@ -84,15 +84,18 @@ func _new_match(next_mode: Mode) -> void:
 	second_wins = 0
 	round_number = 1
 	paused = false
-	story_saved = false
 	_new_round()
 
-func return_to_menu(open_story := false) -> void:
-	var menu = load("res://scenes/main_menu.tscn").instantiate()
-	menu.open_story_on_ready = open_story
-	var error := get_tree().change_scene_to_node(menu)
+func prepare_story_fight(run: StoryRun) -> void:
+	mode = Mode.STORY
+	story_run = run
+	story_fight_number = run.wins + 1
+	first_character = Roster.scene(run.player_index)
+	second_character = Roster.scene(run.opponents[run.wins])
+
+func return_to_menu() -> void:
+	var error := get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 	if error != OK:
-		menu.free()
 		push_error("No se pudo abrir el menú principal: %s" % error_string(error))
 
 func _new_round() -> void:
@@ -111,14 +114,15 @@ func _physics_process(delta: float) -> void:
 		return_to_menu()
 		return
 	elif Input.is_action_just_pressed("mode_cpu"):
-		Roster.open_selection(get_tree(), false)
+		Roster.open_selection(get_tree(), Mode.CPU)
 		return
 	elif Input.is_action_just_pressed("mode_local"):
-		Roster.open_selection(get_tree(), true)
+		Roster.open_selection(get_tree(), Mode.LOCAL)
 		return
-	elif Input.is_action_just_pressed("ui_accept") and phase == Phase.MATCH_END and story_saved:
-		return_to_menu(true)
-		return
+	elif phase == Phase.MATCH_END and story_run != null and first_wins == ROUNDS_TO_WIN:
+		if Input.is_action_just_pressed("ui_accept"):
+			_advance_story()
+			return
 	elif Input.is_action_just_pressed("restart"):
 		_new_match(mode)
 	elif Input.is_action_just_pressed("pause_match"):
@@ -236,11 +240,18 @@ func _end_round() -> void:
 		result = "Empate"
 	if first_wins == ROUNDS_TO_WIN or second_wins == ROUNDS_TO_WIN:
 		phase = Phase.MATCH_END
-		if mode == Mode.STORY and first_wins == ROUNDS_TO_WIN and story_chapter >= 0:
-			var error := StoryProgress.complete(story_chapter)
-			story_saved = error == OK
-			if not story_saved:
-				push_error("No se pudo guardar el capítulo: %s" % error_string(error))
+		if story_run != null and first_wins == ROUNDS_TO_WIN:
+			story_run.wins = story_fight_number
+			if story_run.wins == StoryRun.FIGHT_COUNT:
+				_advance_story.call_deferred()
 	else:
 		phase = Phase.ROUND_END
 		phase_left = 2.2
+
+func _advance_story() -> void:
+	if not is_inside_tree():
+		return
+	if story_run.wins == StoryRun.FIGHT_COUNT:
+		story_run.open_ending(get_tree())
+	else:
+		story_run.open_fight(get_tree())

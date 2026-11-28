@@ -4,12 +4,13 @@ const Arena := preload("res://scripts/arena.gd")
 const ARENA_SCENE := preload("res://scenes/arena.tscn")
 const Roster := preload("res://scripts/roster.gd")
 const StoryProgress := preload("res://scripts/story_progress.gd")
+const StoryRun := preload("res://scripts/story_run.gd")
 const MUTED := Color("#b1a4bf")
 
-var local_multiplayer := false
+var mode := Arena.Mode.CPU
 var picks := [-1, -1]
 var active_slot := 0
-var cleared := 0
+var unlocked_ids := PackedStringArray()
 var tiles: Array[Button] = []
 
 @onready var grid: GridContainer = $Grid
@@ -19,11 +20,19 @@ var tiles: Array[Button] = []
 @onready var status: Label = $Status
 
 func _ready() -> void:
-	cleared = StoryProgress.completed()
-	$Mode.text = "MULTIJUGADOR" if local_multiplayer else "VS CPU"
+	unlocked_ids = StoryProgress.unlocked_ids()
+	match mode:
+		Arena.Mode.STORY:
+			$Mode.text = "HISTORIA"
+			slot_two.hide()
+			play_button.text = "Comenzar"
+		Arena.Mode.LOCAL:
+			$Mode.text = "MULTIJUGADOR"
+		Arena.Mode.CPU:
+			$Mode.text = "VS CPU"
 	var available := 0
 	for index in range(Roster.IDS.size()):
-		var unlocked := StoryProgress.is_unlocked(index, cleared)
+		var unlocked := StoryProgress.is_unlocked(index, unlocked_ids)
 		available += int(unlocked)
 		_add_tile(index, unlocked)
 	$Count.text = "%d / %d disponibles" % [available, Roster.IDS.size()]
@@ -79,7 +88,7 @@ func _add_tile(index: int, unlocked: bool) -> void:
 	button.pressed.connect(_pick.bind(index))
 
 func _unlock_hint(index: int) -> String:
-	return "Vence a %s en el capítulo %d de Historia." % [Roster.NAMES[index], index]
+	return "%s puede desbloquearse al completar los diez combates de Historia." % Roster.NAMES[index]
 
 func _edit_slot(slot: int) -> void:
 	active_slot = slot
@@ -87,35 +96,40 @@ func _edit_slot(slot: int) -> void:
 	tiles[maxi(picks[slot], 0)].grab_focus()
 
 func _pick(index: int) -> void:
-	if not StoryProgress.is_unlocked(index, cleared):
+	if not StoryProgress.is_unlocked(index, unlocked_ids):
 		status.text = _unlock_hint(index)
 		return
 	picks[active_slot] = index
 	var other := 1 - active_slot
-	if picks[other] < 0:
+	if mode != Arena.Mode.STORY and picks[other] < 0:
 		_edit_slot(other)
 	else:
 		_refresh_slots()
-		status.text = "Todo listo. Puedes cambiar cualquiera de los dos."
+		status.text = "Primer combate contra Mara." if mode == Arena.Mode.STORY else "Todo listo. Puedes cambiar cualquiera de los dos."
 		play_button.grab_focus()
 
 func _refresh_slots() -> void:
 	slot_one.text = "J1  ·  " + _slot_name(0)
-	slot_two.text = ("J2" if local_multiplayer else "CPU") + "  ·  " + _slot_name(1)
+	slot_two.text = ("J2" if mode == Arena.Mode.LOCAL else "CPU") + "  ·  " + _slot_name(1)
 	slot_one.modulate = Color.WHITE if active_slot == 0 else MUTED
 	slot_two.modulate = Color.WHITE if active_slot == 1 else MUTED
-	play_button.disabled = picks[0] < 0 or picks[1] < 0
-	var current_slot := "J1" if active_slot == 0 else ("J2" if local_multiplayer else "la CPU")
-	status.text = "Elige un luchador para %s." % current_slot
+	play_button.disabled = picks[0] < 0 or (mode != Arena.Mode.STORY and picks[1] < 0)
+	var current_slot := "J1" if active_slot == 0 else ("J2" if mode == Arena.Mode.LOCAL else "la CPU")
+	status.text = "Elige con quién recorrerás Historia." if mode == Arena.Mode.STORY else "Elige un luchador para %s." % current_slot
 
 func _slot_name(slot: int) -> String:
 	return Roster.NAMES[picks[slot]] if picks[slot] >= 0 else "Elegir"
 
 func _start_match() -> void:
-	if not StoryProgress.is_unlocked(picks[0], cleared) or not StoryProgress.is_unlocked(picks[1], cleared):
+	if not StoryProgress.is_unlocked(picks[0], unlocked_ids):
+		return
+	if mode == Arena.Mode.STORY:
+		StoryRun.new(picks[0]).open_fight(get_tree())
+		return
+	if not StoryProgress.is_unlocked(picks[1], unlocked_ids):
 		return
 	var arena: Arena = ARENA_SCENE.instantiate()
-	arena.mode = Arena.Mode.LOCAL if local_multiplayer else Arena.Mode.CPU
+	arena.mode = mode
 	arena.first_character = Roster.scene(picks[0])
 	arena.second_character = Roster.scene(picks[1])
 	var error := get_tree().change_scene_to_node(arena)

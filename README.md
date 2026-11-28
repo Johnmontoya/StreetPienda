@@ -6,11 +6,11 @@ Juego de peleas 2D para Godot 4.7.2 estable, con 22 luchadores y una arena urban
 
 Importa `project.godot` en Godot y pulsa **F5** para abrir el menú. Puedes elegir con el ratón o con **↑ / ↓** y **Enter**.
 
-- **Historia** comienza con *La primera noche*, un duelo entre Mara y Nico. Después, cada uno de los 20 rivales se incorpora a la selección al vencerlo. Pulsa **Enter** tras ganar para ir al siguiente capítulo.
+- **Historia** abre la selección. Elige un luchador disponible para los diez combates. El primero es contra Mara y los siguientes priorizan rivales bloqueados sin repetirlos. Pulsa **Enter** tras ganar para avanzar o **R** tras perder para reintentar el combate.
 - **VS CPU** permite elegir tu luchador y el rival.
 - **Multijugador** permite elegir a ambos luchadores para un duelo en el mismo teclado.
 
-Mara y Nico están disponibles desde el inicio. Las fichas bloqueadas indican el capítulo necesario. El progreso se guarda localmente en `user://story_progress.cfg`.
+Mara y Nico están disponibles desde el inicio. Después de ganar los diez combates, se reproduce el epílogo del luchador elegido y se desbloquea al azar uno de los luchadores que aún estén bloqueados. Los desbloqueos se guardan en `user://story_progress.cfg`, incluidos los obtenidos en versiones anteriores.
 
 | Acción | J1 | J2 |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ La habilidad se activa en el suelo, entre ataques y cuando el luchador puede act
 1. Duplica una escena de `scenes/characters/`. La raíz usa `fighter.gd` y permite editar el nombre, el color del HUD y las velocidades de movimiento y salto desde el Inspector.
 2. Asigna la hoja de sprites en `Visual/Sprite2D`. Ajusta la cuadrícula y el origen para que los pies queden sobre el suelo y el personaje mire hacia la derecha.
 3. Si el personaje necesita otros fotogramas o tiempos, duplica `fighter_animations.tres` y asigna la copia a su `AnimationPlayer`. Conserva `idle`, `walk`, `jump`, `guard` y `hurt`. Los clips y tiempos de ataque se configuran en su Moveset.
-4. Para probar directamente el personaje, asígnalo a **First Character** o **Second Character** en `scenes/arena.tscn` y ejecuta esa escena con **F6**. Para incorporarlo al menú, añade su ID, nombre y color al final de las listas de `scripts/roster.gd` y guarda su escena con ese ID en `scenes/characters/roster/`. El orden se usa para continuar Historia y leer el progreso guardado.
+4. Para probar directamente el personaje, asígnalo a **First Character** o **Second Character** en `scenes/arena.tscn` y ejecuta esa escena con **F6**. Para incorporarlo al menú, añade su ID, nombre y color al final de las listas de `scripts/roster.gd` y guarda su escena con ese ID en `scenes/characters/roster/`. Guarda también su epílogo como `assets/story/<id>.ogv`.
 
 Los 20 rivales iniciales tienen escenas propias con paletas y velocidades distintas. Sus sprites, movimientos y habilidades parten de las escenas de Mara o Nico y se pueden personalizar en cada escena.
 
