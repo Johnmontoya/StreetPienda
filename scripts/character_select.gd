@@ -21,7 +21,7 @@ var tiles: Array[Button] = []
 @onready var status: Label = $Status
 
 func _ready() -> void:
-	$Hint.visible = not TouchControls.should_show()
+	$Hint.visible = not TouchControls.has_touchscreen()
 	unlocked_ids = StoryProgress.unlocked_ids()
 	match mode:
 		Arena.Mode.STORY:

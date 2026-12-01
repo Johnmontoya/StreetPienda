@@ -10,7 +10,6 @@ const GOLD := Color("#ffd494")
 
 var arena: Arena
 var font := ThemeDB.fallback_font
-@onready var touch_controls: Node2D = $TouchControls
 
 func _label(value: String, rect: Rect2, size: int, tint: Color = WHITE, alignment := HORIZONTAL_ALIGNMENT_LEFT) -> void:
 	draw_string(font, rect.position, value, alignment, rect.size.x, size, tint)
@@ -41,14 +40,10 @@ func _draw() -> void:
 	if second.combo_display_left > 0.0:
 		_combo(Vector2(792, 111), second.combo_hits, second.accent)
 
-	var touch: bool = touch_controls.enabled
-	if not touch:
-		_keyboard_footer(first, second)
-
 	if arena.spark_time > 0.0:
 		_draw_spark()
 	if arena.paused:
-		_banner("Pausa", "" if touch else "Esc para continuar")
+		_banner("Pausa")
 		return
 	match arena.phase:
 		Arena.Phase.INTRO:
@@ -60,29 +55,9 @@ func _draw() -> void:
 			_banner(arena.result, "Siguiente ronda")
 		Arena.Phase.MATCH_END:
 			if arena.story_run != null and arena.first_wins == Arena.ROUNDS_TO_WIN:
-				_banner("Combate %d superado" % arena.story_fight_number, "" if touch else "Enter para luchar contra el siguiente rival")
-			elif arena.mode == Arena.Mode.STORY:
-				_banner(arena.result + " el duelo", "" if touch else "R para reintentar")
+				_banner("Combate %d superado" % arena.story_fight_number)
 			else:
-				_banner(arena.result + " el duelo", "" if touch else "R para volver a jugar")
-
-func _keyboard_footer(first: Fighter, second: Fighter) -> void:
-	draw_rect(Rect2(0, 477, 960, 63), INK)
-	draw_line(Vector2(0, 477), Vector2(960, 477), Color("#65516a"), 1)
-	_label("J1", Rect2(44, 500, 50, 0), 14, first.accent)
-	var first_controls := "A D  Mover   W  Saltar   S  Cubrir   F G  Atacar"
-	if first.ability != null:
-		first_controls += "   H  Especial"
-	_label(first_controls, Rect2(82, 500, 420, 0), 13, WHITE)
-	if arena.local_multiplayer:
-		_label("J2", Rect2(508, 500, 50, 0), 14, second.accent)
-		var second_controls := "← →  Mover   ↑  Saltar   ↓  Cubrir   K L  Atacar"
-		if second.ability != null:
-			second_controls += "   O  Especial"
-		_label(second_controls, Rect2(546, 500, 397, 0), 13, WHITE)
-	else:
-		_label("%s  /  CPU" % second.fighter_name, Rect2(660, 500, 256, 0), 14, second.accent, HORIZONTAL_ALIGNMENT_RIGHT)
-	_label("F1  Selección VS CPU     F2  Selección local     Esc  Pausa     R  Reiniciar", Rect2(44, 524, 872, 0), 13, MUTED)
+				_banner(arena.result + " el duelo")
 
 func _health_bar(rect: Rect2, health: int, tint: Color, reverse: bool) -> void:
 	draw_rect(rect, Color("#544155"))

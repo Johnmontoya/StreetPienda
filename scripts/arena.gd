@@ -58,7 +58,6 @@ func _ready() -> void:
 		event.physical_keycode = CONTROLS[action]
 		InputMap.add_action(action)
 		InputMap.action_add_event(action, event)
-	$Overlay/HUD/MenuButton.pressed.connect(return_to_menu)
 	first = _spawn_fighter(first_character)
 	second = _spawn_fighter(second_character)
 	if first == null or second == null:
@@ -67,7 +66,6 @@ func _ready() -> void:
 	$Overlay/HUD.arena = self
 	_new_match(mode)
 	touch_controls.configure(self)
-	$Overlay/HUD/MenuButton.visible = not touch_controls.enabled
 
 func _spawn_fighter(character_scene: PackedScene) -> Fighter:
 	if character_scene == null or not character_scene.can_instantiate():
