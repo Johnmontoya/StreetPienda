@@ -15,5 +15,6 @@ hitstun = 0.22
 advance = 0.0
 follow_ups = Dictionary[StringName, StringName]({
 &"punch": &"cross",
-&"kick": &"finisher"
+&"kick": &"finisher",
+&"rear_punch": &"rear_punch"
 })

@@ -1,4 +1,4 @@
-[gd_resource type="AnimationLibrary" load_steps=11 format=3]
+[gd_resource type="AnimationLibrary" load_steps=13 format=3]
 
 [sub_resource type="Animation" id="Animation_RESET"]
 resource_name = "RESET"
@@ -163,6 +163,38 @@ tracks/0/keys = {
 "values": [49, 50, 51, 52, 53, 54, 55, 56]
 }
 
+[sub_resource type="Animation" id="Animation_rear_punch"]
+resource_name = "rear_punch"
+length = 0.39
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0416666667, 0.0833333333, 0.125, 0.205, 0.2568, 0.30675, 0.353),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [57, 58, 59, 60, 61, 62, 63, 64]
+}
+
+[sub_resource type="Animation" id="Animation_rear_kick"]
+resource_name = "rear_kick"
+length = 0.57
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visual/Sprite2D:frame")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0616666667, 0.123333333, 0.185, 0.275, 0.3576, 0.43725, 0.511),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [65, 66, 67, 68, 69, 70, 71, 72]
+}
+
 [resource]
 _data = {
 &"RESET": SubResource("Animation_RESET"),
@@ -175,4 +207,6 @@ _data = {
 &"kick": SubResource("Animation_kick"),
 &"cross": SubResource("Animation_cross"),
 &"finisher": SubResource("Animation_finisher"),
+&"rear_punch": SubResource("Animation_rear_punch"),
+&"rear_kick": SubResource("Animation_rear_kick"),
 }

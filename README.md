@@ -17,8 +17,10 @@ Mara y Nico están disponibles desde el inicio. Después de ganar los diez comba
 | Moverse | A / D | ← / → |
 | Saltar | W | ↑ |
 | Cubrirse | S | ↓ |
-| Puñetazo | F | K |
-| Patada | G | L |
+| Puño 1 · brazo delantero | F | K |
+| Puño 2 · brazo trasero | T | I |
+| Patada 1 · pierna delantera | G | L |
+| Patada 2 · pierna trasera | Y | P |
 | Habilidad especial | H | O |
 
 En la arena, **Esc** pausa o reanuda el combate, **R** reinicia el duelo y **M** o el botón **Menú** te devuelven a la pantalla principal. **F1** abre la selección de VS CPU y **F2** abre la de Multijugador.
@@ -27,7 +29,9 @@ Gana quien consiga dos rondas. Si se agotan los 45 segundos de una ronda, gana q
 
 ## Controles en pantalla
 
-El HUD está visible en la arena desde que empieza el duelo. Usa la cruceta para moverte a izquierda y derecha, saltar con **↑** y cubrirte con **↓**. **Puño**, **Patada** y **Especial** aparecen al lado. En PC puedes usar el ratón o el teclado al ejecutar el juego con **F5**. En un dispositivo táctil, juega en horizontal y usa dos dedos para moverte y atacar al mismo tiempo. En Multijugador, cada luchador tiene sus propios controles.
+El HUD está visible en la arena desde que empieza el duelo. Usa la cruceta para moverte a izquierda y derecha, saltar con **↑** y cubrirte con **↓**. Los dos puños, las dos patadas y **Especial** aparecen al lado. En PC puedes usar el ratón o el teclado al ejecutar el juego con **F5**. En un dispositivo táctil, juega en horizontal y usa dos dedos para moverte y atacar al mismo tiempo. En Multijugador, cada luchador tiene sus propios controles.
+
+Los ataques delanteros salen más rápido. Los traseros tienen más alcance y daño, con una recuperación más larga.
 
 Usa **Pausa** para reanudar o reiniciar el duelo y **Menú** para salir. En Historia, **Continuar** abre el siguiente combate tras una victoria y **Reintentar** repite el combate tras una derrota.
 
@@ -35,9 +39,10 @@ Usa **Pausa** para reanudar o reiniciar el duelo y **Menú** para salir. En Hist
 
 | Secuencia | J1 | J2 |
 | --- | --- | --- |
-| Puñetazo → patada | F → G | K → L |
-| Puñetazo → puñetazo → patada | F → F → G | K → K → L |
-| Patada → puñetazo → patada | G → F → G | L → K → L |
+| Puño 1 → Patada 1 | F → G | K → L |
+| Puño 1 → Puño 1 → Patada 1 | F → F → G | K → K → L |
+| Patada 1 → Puño 1 → Patada 1 | G → F → G | L → K → L |
+| Puño 1 → Puño 2 → Patada 2 | F → T → Y | K → I → P |
 
 Pulsa cada tecla por separado y rápido, apenas salga el golpe anterior. La cadena avanza si ambos luchadores están en el suelo y el golpe conecta. Un bloqueo o un golpe fallido corta la cadena. El contador aparece desde el segundo impacto consecutivo. La CPU también puede encadenar golpes.
 
@@ -48,7 +53,7 @@ El nodo **Combat** de cada luchador usa los estados **Movement**, **Guard**, **A
 1. Para editar un golpe de un solo personaje, duplica `assets/combat/default_moveset.tres` y el recurso del golpe que quieras cambiar. Asigna el nuevo Moveset al luchador y sustituye el golpe en su diccionario **Attacks**.
 2. Crea el clip en el `AnimationPlayer` del personaje. Si partes de la biblioteca compartida, crea una copia para ese luchador. Escribe el nombre del clip en **Animation** del recurso del golpe, incluyendo el prefijo de biblioteca si lo tiene.
 3. Configura **Startup**, **Active End** y **Duration** en segundos. La ventana de impacto va de Startup a Active End. Duration abarca el golpe completo y su recuperación. El clip se ajusta a esa duración.
-4. En **Follow Ups**, asigna el botón `punch` o `kick` a la clave del siguiente golpe en **Attacks**. El juego ejecuta ese paso si el golpe anterior conectó y ambos luchadores estaban en el suelo.
+4. En **Follow Ups**, asigna el botón `punch`, `rear_punch`, `kick` o `rear_kick` a la clave del siguiente golpe en **Attacks**. El juego ejecuta ese paso si el golpe anterior conectó y ambos luchadores estaban en el suelo.
 
 ## Habilidades especiales
 

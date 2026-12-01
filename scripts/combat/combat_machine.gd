@@ -56,6 +56,9 @@ func tick(delta: float, move_axis: float, jump_pressed: bool, guard_held: bool, 
 func is_attacking() -> bool:
 	return get_active_state() == attack_state
 
+func has_attack(input: StringName) -> bool:
+	return attack_state.moves.get(input) != null
+
 func is_guarding() -> bool:
 	return get_active_state() == guard_state
 

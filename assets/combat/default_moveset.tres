@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=7 format=3]
+[gd_resource type="Resource" load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/moveset.gd" id="1_moves"]
 [ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="2_attack"]
@@ -6,6 +6,8 @@
 [ext_resource type="Resource" path="res://assets/combat/kick.tres" id="kick"]
 [ext_resource type="Resource" path="res://assets/combat/cross.tres" id="cross"]
 [ext_resource type="Resource" path="res://assets/combat/finisher.tres" id="finisher"]
+[ext_resource type="Resource" path="res://assets/combat/rear_punch.tres" id="rear_punch"]
+[ext_resource type="Resource" path="res://assets/combat/rear_kick.tres" id="rear_kick"]
 
 [resource]
 script = ExtResource("1_moves")
@@ -13,5 +15,7 @@ attacks = Dictionary[StringName, ExtResource("2_attack")]({
 &"punch": ExtResource("punch"),
 &"kick": ExtResource("kick"),
 &"cross": ExtResource("cross"),
-&"finisher": ExtResource("finisher")
+&"finisher": ExtResource("finisher"),
+&"rear_punch": ExtResource("rear_punch"),
+&"rear_kick": ExtResource("rear_kick")
 })

@@ -15,13 +15,16 @@ enum Mode { CPU, LOCAL, STORY }
 const CONTROLS := {
 	"p1_left": KEY_A, "p1_right": KEY_D, "p1_jump": KEY_W,
 	"p1_guard": KEY_S, "p1_punch": KEY_F, "p1_kick": KEY_G,
+	"p1_rear_punch": KEY_T, "p1_rear_kick": KEY_Y,
 	"p1_special": KEY_H,
 	"p2_left": KEY_LEFT, "p2_right": KEY_RIGHT, "p2_jump": KEY_UP,
 	"p2_guard": KEY_DOWN, "p2_punch": KEY_K, "p2_kick": KEY_L,
+	"p2_rear_punch": KEY_I, "p2_rear_kick": KEY_P,
 	"p2_special": KEY_O,
 	"mode_cpu": KEY_F1, "mode_local": KEY_F2, "restart": KEY_R, "pause_match": KEY_ESCAPE,
 	"return_to_menu": KEY_M,
 }
+const ATTACK_INPUTS: Array[StringName] = [&"punch", &"kick", &"rear_punch", &"rear_kick"]
 
 @export var mode := Mode.CPU
 @export var first_character: PackedScene
@@ -181,10 +184,10 @@ func _resolve_contact(attacker: Fighter, target: Fighter, contact: Dictionary) -
 
 func _read_player(fighter: Fighter, prefix: String, delta: float, rival_x: float) -> void:
 	var strike := &""
-	if _just_pressed(prefix + "punch"):
-		strike = &"punch"
-	elif _just_pressed(prefix + "kick"):
-		strike = &"kick"
+	for attack in ATTACK_INPUTS:
+		if fighter.combat.has_attack(attack) and _just_pressed(prefix + String(attack)):
+			strike = attack
+			break
 	fighter.step(
 		delta, _strength(prefix + "right") - _strength(prefix + "left"),
 		_just_pressed(prefix + "jump"),
@@ -215,6 +218,9 @@ func _step_cpu(delta: float, rival_x: float) -> void:
 			cpu_guard = rng.randf_range(0.19, 0.38)
 		elif distance <= 124.0:
 			strike = &"punch" if distance < 90.0 and rng.randf() < 0.7 else &"kick"
+			var rear_attack := &"rear_punch" if strike == &"punch" else &"rear_kick"
+			if second.combat.has_attack(rear_attack) and rng.randf() < 0.2:
+				strike = rear_attack
 		elif distance < 215.0 and rng.randf() < 0.16:
 			jump = true
 	second.step(delta, axis, jump, cpu_guard > 0.0, strike, rival_x, special)

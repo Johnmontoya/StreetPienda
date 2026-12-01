@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1_attack"]
+
+[resource]
+script = ExtResource("1_attack")
+animation = &"rear_kick"
+startup = 0.185
+active_end = 0.275
+duration = 0.57
+reach = 142.0
+height = 58.0
+damage = 21
+hitstun = 0.34
+advance = 12.0

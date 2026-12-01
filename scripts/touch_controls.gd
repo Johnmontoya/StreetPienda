@@ -67,12 +67,18 @@ func _add_player(fighter: Fighter, prefix: String, center: Vector2, attack_x: fl
 	_direction(group, "→", "", prefix + "right", center + Vector2(55, 0), tint)
 	_direction(group, "↑", "Salto", prefix + "jump", center + Vector2(0, -51), tint)
 	_direction(group, "↓", "Guardia", prefix + "guard", center + Vector2(0, 51), tint)
-	combat_buttons.append(_button(group, "Puño", prefix + "punch", Vector2(attack_x, 491), ATTACK_SIZE, tint))
-	combat_buttons.append(_button(group, "Patada", prefix + "kick", Vector2(attack_x + 79, 491), ATTACK_SIZE, tint))
+	_attack_button(group, fighter, "Puño 1", prefix, &"punch", Vector2(attack_x, 423))
+	_attack_button(group, fighter, "Puño 2", prefix, &"rear_punch", Vector2(attack_x + 79, 423))
+	_attack_button(group, fighter, "Patada 1", prefix, &"kick", Vector2(attack_x, 491))
+	_attack_button(group, fighter, "Patada 2", prefix, &"rear_kick", Vector2(attack_x + 79, 491))
 	if fighter.ability != null:
 		combat_buttons.append(_button(group, "Especial", prefix + "special", Vector2(attack_x + 158, 491), ATTACK_SIZE, tint.lightened(0.22)))
 	if not player_label.is_empty():
 		_add_player_label(group, player_label, center + Vector2(-81, -70), tint)
+
+func _attack_button(group: Node2D, fighter: Fighter, label: String, prefix: String, attack: StringName, center: Vector2) -> void:
+	if fighter.combat.has_attack(attack):
+		combat_buttons.append(_button(group, label, prefix + String(attack), center, ATTACK_SIZE, fighter.accent))
 
 func _direction(group: Node2D, glyph: String, hint: String, input_action: String, center: Vector2, tint: Color) -> void:
 	var button := _button(group, glyph, input_action, center, DIRECTION_SIZE, tint)
