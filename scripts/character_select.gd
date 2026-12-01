@@ -5,6 +5,7 @@ const ARENA_SCENE := preload("res://scenes/arena.tscn")
 const Roster := preload("res://scripts/roster.gd")
 const StoryProgress := preload("res://scripts/story_progress.gd")
 const StoryRun := preload("res://scripts/story_run.gd")
+const TouchControls := preload("res://scripts/touch_controls.gd")
 const MUTED := Color("#b1a4bf")
 
 var mode := Arena.Mode.CPU
@@ -20,6 +21,7 @@ var tiles: Array[Button] = []
 @onready var status: Label = $Status
 
 func _ready() -> void:
+	$Hint.visible = not TouchControls.should_show()
 	unlocked_ids = StoryProgress.unlocked_ids()
 	match mode:
 		Arena.Mode.STORY:

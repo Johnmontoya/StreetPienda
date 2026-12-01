@@ -26,6 +26,7 @@ const CONTROLS := {
 @export var mode := Mode.CPU
 @export var first_character: PackedScene
 @export var second_character: PackedScene
+@onready var touch_controls: Node2D = $Overlay/HUD/TouchControls
 var story_run: StoryRun
 var story_fight_number := 0
 
@@ -65,6 +66,8 @@ func _ready() -> void:
 		return
 	$Overlay/HUD.arena = self
 	_new_match(mode)
+	touch_controls.configure(self)
+	$Overlay/HUD/MenuButton.visible = not touch_controls.enabled
 
 func _spawn_fighter(character_scene: PackedScene) -> Fighter:
 	if character_scene == null or not character_scene.can_instantiate():
@@ -110,7 +113,7 @@ func _new_round() -> void:
 	result = ""
 
 func _physics_process(delta: float) -> void:
-	if Input.is_action_just_pressed("return_to_menu"):
+	if _just_pressed("return_to_menu"):
 		return_to_menu()
 		return
 	elif Input.is_action_just_pressed("mode_cpu"):
@@ -120,12 +123,12 @@ func _physics_process(delta: float) -> void:
 		Roster.open_selection(get_tree(), Mode.LOCAL)
 		return
 	elif phase == Phase.MATCH_END and story_run != null and first_wins == ROUNDS_TO_WIN:
-		if Input.is_action_just_pressed("ui_accept"):
+		if _just_pressed("ui_accept"):
 			_advance_story()
 			return
-	elif Input.is_action_just_pressed("restart"):
+	elif _just_pressed("restart"):
 		_new_match(mode)
-	elif Input.is_action_just_pressed("pause_match"):
+	elif _just_pressed("pause_match"):
 		paused = not paused
 
 	$Overlay/HUD.queue_redraw()
@@ -180,16 +183,22 @@ func _resolve_contact(attacker: Fighter, target: Fighter, contact: Dictionary) -
 
 func _read_player(fighter: Fighter, prefix: String, delta: float, rival_x: float) -> void:
 	var strike := &""
-	if Input.is_action_just_pressed(prefix + "punch"):
+	if _just_pressed(prefix + "punch"):
 		strike = &"punch"
-	elif Input.is_action_just_pressed(prefix + "kick"):
+	elif _just_pressed(prefix + "kick"):
 		strike = &"kick"
 	fighter.step(
-		delta, Input.get_axis(prefix + "left", prefix + "right"),
-		Input.is_action_just_pressed(prefix + "jump"),
-		Input.is_action_pressed(prefix + "guard"), strike, rival_x,
-		Input.is_action_just_pressed(prefix + "special")
+		delta, _strength(prefix + "right") - _strength(prefix + "left"),
+		_just_pressed(prefix + "jump"),
+		_strength(prefix + "guard") > 0.0, strike, rival_x,
+		_just_pressed(prefix + "special")
 	)
+
+func _just_pressed(action: StringName) -> bool:
+	return Input.is_action_just_pressed(action) or touch_controls.just_pressed(action)
+
+func _strength(action: StringName) -> float:
+	return maxf(Input.get_action_strength(action), touch_controls.strength(action))
 
 func _step_cpu(delta: float, rival_x: float) -> void:
 	var offset := rival_x - second.position.x

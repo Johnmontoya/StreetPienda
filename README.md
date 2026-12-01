@@ -25,6 +25,14 @@ En la arena, **Esc** pausa o reanuda el combate, **R** reinicia el duelo y **M**
 
 Gana quien consiga dos rondas. Si se agotan los 45 segundos de una ronda, gana quien conserve más salud. Si ambos terminan con la misma salud, ninguno suma un punto.
 
+## Controles táctiles
+
+En dispositivos táctiles, juega en horizontal. Usa las flechas, **Salto** y **Guardia** para moverte y defenderte. **Puño**, **Patada** y **Especial** aparecen al otro lado. Puedes mantener una dirección con un dedo y atacar con otro. En Multijugador, cada luchador tiene su propio grupo de botones.
+
+Usa **Pausa** para reanudar o reiniciar el duelo y **Menú** para salir. En Historia, **Continuar** abre el siguiente combate tras una victoria y **Reintentar** repite el combate tras una derrota.
+
+Para probar los controles con el ratón en escritorio, ejecuta `godot --path . -- --touch-controls`.
+
 ## Combos
 
 | Secuencia | J1 | J2 |
